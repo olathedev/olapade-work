@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "spotify:auth": "node scripts/spotify-auth.mjs",
+    "flags": "node scripts/copy-flags.mjs",
+    "zones": "node scripts/zone-countries.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -18,6 +21,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "country-flag-icons": "^1.6.20",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",

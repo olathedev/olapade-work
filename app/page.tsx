@@ -1,69 +1,154 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CopyButton } from "./components/copy-button";
+import { ArrowRightIcon, GitHubIcon, GridIcon, TextIcon } from "./components/icons";
+import { LogoFan } from "./components/logo-tile";
+import { brandaleTile, dlaExpressTile, marks } from "./components/marks";
+import { NowPlaying } from "./components/now-playing";
+import { PlatformGrid } from "./components/platform-card";
+import { WorkGrid } from "./components/work-grid";
+import { selectedProjects } from "./lib/projects";
+import { platforms } from "./lib/writing";
+import { site } from "./site";
+
+/** A highlighted phrase inside the muted intro text. */
+function Em({ children }: { children: React.ReactNode }) {
+  return <strong className="font-medium text-foreground">{children}</strong>;
+}
+
+/** Logo plus name, kept on one line. Links out when there's a url. */
+function Venture({ name, url, mark }: { name: string; url: string; mark: React.ReactNode }) {
+  return (
+    <span className="group whitespace-nowrap">
+      {mark}
+      {url ? (
+        <a href={url} target="_blank" rel="noreferrer" className="link">
+          {name}
+        </a>
+      ) : (
+        <Em>{name}</Em>
+      )}
+    </span>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="page-wrap pt-6 pb-24">
+      {/* The intro keeps a readable line length; the work grid below uses
+          the full width of the page. */}
+      <div className="max-w-[35rem]">
+        <h1 className="text-lg font-semibold tracking-tight">{site.name}</h1>
+        <p className="mt-1 text-[13px] text-muted">
+          {site.role} <span aria-hidden>·</span> {site.location}
+        </p>
+        <p className="mt-0.5 flex items-center text-[13px] text-muted">
+          <a
+            href={`mailto:${site.email}`}
+            className="transition-colors hover:text-foreground"
+          >
+            {site.email}
+          </a>
+          <CopyButton value={site.email} label="Copy email address" />
+        </p>
+
+        <div className="mt-6 space-y-5 leading-7 text-muted">
+          <p>
+            I love building products end to end, from why they should exist to
+            how they feel. Code is how I get there, but{" "}
+            <Em>the product is the point</Em>.
+          </p>
+          <p>
+            My philosophy is simple: <Em>taste</Em> and <Em>agency</Em>. Taste
+            tells me what’s worth building. Agency makes sure it gets built.
+          </p>
+          <p>
+            Lately that has meant{" "}
+            <Venture
+              {...site.lately.partystack}
+              mark={<marks.partystack />}
+            />
+            ,{" "}
+            <Venture
+              {...site.lately.aleBrands}
+              mark={
+                <LogoFan
+                  tiles={[brandaleTile, dlaExpressTile]}
+                />
+              }
+            />
+            , and{" "}
+            <Venture
+              {...site.lately.rooli}
+              mark={<marks.rooli />}
+            />
+            .
+          </p>
+          <p>
+            You can reach me at{" "}
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href={`https://x.com/${site.x}`}
+              target="_blank"
+              rel="noreferrer"
+              className="link"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              @{site.x}
+            </a>
+            , by email at{" "}
+            <a href={`mailto:${site.email}`} className="link">
+              {site.email}
+            </a>
+            <CopyButton value={site.email} label="Copy email address" />, or see
+            my code on{" "}
+            <span className="whitespace-nowrap">
+              <GitHubIcon className="mr-1 inline size-4 align-[-0.15em] text-foreground" />
+              <a
+                href={`https://github.com/${site.github}`}
+                target="_blank"
+                rel="noreferrer"
+                className="link"
+              >
+                GitHub
+              </a>
+              .
+            </span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <NowPlaying />
+      </div>
+
+      <section id="work" aria-labelledby="work-heading" className="mt-16 scroll-mt-6">
+        <h2
+          id="work-heading"
+          className="flex items-center gap-2.5 font-semibold tracking-tight"
+        >
+          <GridIcon className="size-4 text-muted" />
+          Selected work
+        </h2>
+        <div className="mt-5">
+          <WorkGrid projects={selectedProjects} />
         </div>
-      </main>
-    </div>
+        <Link
+          href="/work"
+          className="group mt-10 inline-flex items-center gap-1.5 text-[14px] font-medium underline decoration-underline decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
+        >
+          All work
+          <ArrowRightIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+        </Link>
+      </section>
+
+      <section id="writing" aria-labelledby="writing-heading" className="mt-20 scroll-mt-6">
+        <h2
+          id="writing-heading"
+          className="flex items-center gap-2.5 font-semibold tracking-tight"
+        >
+          <TextIcon className="size-4 text-muted" />
+          Writing
+        </h2>
+        <div className="mt-5">
+          <PlatformGrid platforms={platforms} />
+        </div>
+      </section>
+    </main>
   );
 }
