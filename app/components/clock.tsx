@@ -75,6 +75,16 @@ function format(zone: string, seconds: boolean) {
   }
   return f;
 }
+const weekdays = new Map<string, Intl.DateTimeFormat>();
+/** Short weekday in a zone, e.g. "Sun". */
+function weekday(zone: string, at: number) {
+  let f = weekdays.get(zone);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short" });
+    weekdays.set(zone, f);
+  }
+  return f.format(at);
+}
 function isValidZone(zone: string) {
   try {
     format(zone, false);
@@ -247,6 +257,9 @@ export function Clock({ ownerZone, ownerName }: { ownerZone: string; ownerName: 
       >
         <Flag zone={second === null ? null : zone} />
         <span className="tabular-nums">
+          <span className="opacity-70">
+            {second === null || !zone ? "---" : weekday(zone, now)}
+          </span>{" "}
           {second === null || !zone ? "--:--:--" : format(zone, true).format(now)}
         </span>
         <ChevronDownIcon className="size-3 opacity-60" />
@@ -309,7 +322,13 @@ export function Clock({ ownerZone, ownerName }: { ownerZone: string; ownerName: 
                   {o.label}
                   {o.note && <span className="text-muted"> · {o.note}</span>}
                 </span>
-                <span className="text-muted tabular-nums">{format(o.zone, false).format(now)}</span>
+                <span className="text-muted tabular-nums">
+                  {/* The day too, where it isn't the same day as the clock shows. */}
+                  {zone && weekday(o.zone, now) !== weekday(zone, now) && (
+                    <span className="opacity-70">{weekday(o.zone, now)} </span>
+                  )}
+                  {format(o.zone, false).format(now)}
+                </span>
                 <CheckIcon className={`size-3.5 shrink-0 ${isChecked(o) ? "" : "invisible"}`} />
               </li>
             </Fragment>
