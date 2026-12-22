@@ -8,12 +8,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s · ${site.name}` },
-  description: `${site.name}, ${site.role.toLowerCase()}.`,
+  title: {
+    default: `${site.fullName} (${site.name}) · ${site.role}`,
+    template: `%s · ${site.fullName}`,
+  },
+  description: `${site.fullName} (${site.name}) is a ${site.role.toLowerCase()} in ${site.location}, building ${site.lately.partystack.name}, ${site.lately.aleBrands.name} and ${site.lately.rooli.name}.`,
+  applicationName: site.name,
+  authors: [{ name: site.fullName, url: site.url }],
+  creator: site.fullName,
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    siteName: site.name,
+    siteName: site.fullName,
     url: "./",
     locale: "en_US",
   },

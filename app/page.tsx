@@ -31,13 +31,47 @@ function Venture({ name, url, mark }: { name: string; url: string; mark: React.R
   );
 }
 
+// Tells search engines who this site is about, including the other spellings
+// of the name people search for.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.fullName,
+      givenName: "Michael",
+      additionalName: "Olapade",
+      familyName: "Ojedeji",
+      alternateName: [site.name, ...site.alternateNames],
+      jobTitle: site.role,
+      url: site.url,
+      email: `mailto:${site.email}`,
+      address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+      sameAs: [`https://github.com/${site.github}`, `https://x.com/${site.x}`],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.fullName,
+      alternateName: site.name,
+      url: site.url,
+      publisher: { "@id": `${site.url}/#person` },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main className="page-wrap pt-6 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* The intro keeps a readable line length; the work grid below uses
           the full width of the page. */}
       <div className="max-w-[35rem]">
-        <h1 className="text-lg font-semibold tracking-tight">{site.name}</h1>
+        <h1 className="text-lg font-semibold tracking-tight">{site.fullName}</h1>
         <p className="mt-1 text-[13px] text-muted">
           {site.role} <span aria-hidden>·</span> {site.location}
         </p>
