@@ -7,8 +7,17 @@ import { site } from "./site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.name}` },
   description: `${site.name}, ${site.role.toLowerCase()}.`,
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    url: "./",
+    locale: "en_US",
+  },
+  twitter: { card: "summary", creator: `@${site.x}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
