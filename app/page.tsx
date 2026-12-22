@@ -87,8 +87,8 @@ export default function Home() {
 
         <div className="mt-6 space-y-5 leading-7 text-muted">
           <p>
-            I love building products end to end, from why they should exist to
-            how they feel. Code is how I get there, but{" "}
+            I work across the whole problem: what should exist, how it should
+            work, and how it should feel. Code is the tool;{" "}
             <Em>the product is the point</Em>.
           </p>
           <p>
