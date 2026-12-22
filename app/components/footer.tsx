@@ -56,7 +56,7 @@ export async function Footer() {
 
         <div className="mt-16 flex items-center justify-between gap-4 text-[12px] text-muted">
           <p>
-            © {year} {site.fullName} · {site.location}
+            © {year} {site.name} · {site.location}
           </p>
           <BackToTop />
         </div>

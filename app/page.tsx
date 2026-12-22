@@ -53,8 +53,8 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
-      name: site.fullName,
-      alternateName: site.name,
+      name: site.name,
+      alternateName: site.fullName,
       url: site.url,
       publisher: { "@id": `${site.url}/#person` },
     },
@@ -71,7 +71,7 @@ export default function Home() {
       {/* The intro keeps a readable line length; the work grid below uses
           the full width of the page. */}
       <div className="max-w-[35rem]">
-        <h1 className="text-lg font-semibold tracking-tight">{site.fullName}</h1>
+        <h1 className="text-lg font-semibold tracking-tight">{site.name}</h1>
         <p className="mt-1 text-[13px] text-muted">
           {site.role} <span aria-hidden>·</span> {site.location}
         </p>

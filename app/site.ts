@@ -1,8 +1,9 @@
 // Your details, in one place. Placeholders are marked TODO.
 export const site = {
   name: "Olapade",
+  // Never shown on the page: only in structured data for search engines, along
+  // with the other ways people search for you.
   fullName: "Michael Olapade Ojedeji",
-  // Other ways people search for you. Used only in structured data for search engines.
   alternateNames: [
     "Michael Ojedeji",
     "Micheal Ojedeji",
