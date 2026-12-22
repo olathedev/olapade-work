@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: "./",
     locale: "en_US",
   },
-  twitter: { card: "summary", creator: `@${site.x}` },
+  twitter: { card: "summary_large_image", creator: `@${site.x}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
